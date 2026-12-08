@@ -2,11 +2,11 @@
   "schema": 1,
   "slug": "inkpact",
   "name": "Inkpact",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "tagline": "Free e-signatures: send a PDF, get it signed, download the signed copy with an audit trail.",
   "description": "Inkpact is a free alternative to paid e-signature services. Upload a PDF, place signature, initials, date, name, text and checkbox fields for one or more signers, and send each signer a private signing link (emailed, and always shown to you to copy). Signers draw or type their signature with no account. You see each envelope move from sent to viewed to signed to completed, then download the finished PDF with every signature stamped in and a certificate of completion: who signed, when, from which IP address and browser, plus SHA-256 fingerprints of the original and signed files. Save any envelope as a reusable template.",
   "category": "productivity",
-  "license": "MIT",
+  "license": "source-available",
   "repository": "https://github.com/nattygirma/inkpact",
   "replaces": [
     {
@@ -15,7 +15,6 @@
     }
   ],
   "price_cents": 0,
-  "license": "source-available",
   "entry": "src/index.ts",
   "migrations": "migrations",
   "healthcheck": "/healthz",
@@ -101,37 +100,55 @@
     {
       "title": "Any PDF, any number of signers",
       "body": "Upload a PDF and place signature, initials, date, name, text and checkbox fields for up to 20 signers.",
-      "media": "store/02-editor-fields.jpg"
+      "media": "store/any-pdf.mp4",
+      "poster": "store/any-pdf.jpg"
     },
     {
       "title": "Links you can see",
-      "body": "Each signer gets a private signing link by email, and you can always copy it yourself."
+      "body": "Each signer gets a private signing link by email, and you can always copy it yourself.",
+      "media": "store/signing-links.mp4",
+      "poster": "store/signing-links.jpg"
     },
     {
       "title": "No account for signers",
       "body": "Signers draw or type their signature in the browser and sign in a minute.",
-      "media": "store/05-signer-filled.jpg"
+      "media": "store/no-account.mp4",
+      "poster": "store/no-account.jpg"
     },
     {
       "title": "Live status",
       "body": "See every envelope move from sent to viewed to signed to completed.",
-      "media": "store/07-completed.jpg"
+      "media": "store/live-status.mp4",
+      "poster": "store/live-status.jpg"
     },
     {
       "title": "Audit trail built in",
       "body": "The signed PDF ends with a certificate of completion: who signed, when, from which IP and browser, with SHA-256 fingerprints.",
-      "media": "store/08-certificate.jpg"
+      "media": "store/audit-trail.mp4",
+      "poster": "store/audit-trail.jpg"
     },
     {
       "title": "Templates",
-      "body": "Save any envelope as a template and reuse its fields."
+      "body": "Save any envelope as a template and reuse its fields.",
+      "media": "store/templates.mp4",
+      "poster": "store/templates.jpg"
     }
   ],
   "screenshots": [
     {
-      "src": "store/demo.mp4",
-      "poster": "store/demo-poster.jpg",
-      "caption": "Upload a PDF, place fields, send, sign: the whole flow in 90 seconds"
+      "src": "store/any-pdf.mp4",
+      "poster": "store/any-pdf.jpg",
+      "caption": "Upload a PDF and place signature, date and text fields for every signer"
+    },
+    {
+      "src": "store/no-account.mp4",
+      "poster": "store/no-account.jpg",
+      "caption": "Signers sign in the browser, no account needed"
+    },
+    {
+      "src": "store/audit-trail.mp4",
+      "poster": "store/audit-trail.jpg",
+      "caption": "Every signed PDF ends with a certificate and audit trail"
     },
     {
       "src": "store/02-editor-fields.jpg",

@@ -38,6 +38,7 @@ async function route() {
     if ((m = p.match(/^\/e\/([\w-]+)\/edit$/))) await editor(m[1]!);
     else if ((m = p.match(/^\/e\/([\w-]+)$/))) await detail(m[1]!);
     else if (p === "/templates") await templates();
+    else if (p === "/settings") settings();
     else await dashboard();
   } catch (err) {
     set(root, frame("", h("div", { class: "empty" }, h("h2", null, "Something went wrong"), h("p", null, (err as Error).message), h("a", { class: "btn", href: "/", "data-nav": "" }, "Back to envelopes"))));
@@ -51,7 +52,7 @@ function frame(active: string, ...content: (Node | null)[]) {
   return h("div", { class: "shell" },
     h("header", { class: "topbar" },
       brand(boot.org),
-      h("nav", { class: "nav" }, nav("/", "Envelopes", icons.doc, "envelopes"), nav("/templates", "Templates", icons.template, "templates")),
+      h("nav", { class: "nav" }, nav("/", "Envelopes", icons.doc, "envelopes"), nav("/templates", "Templates", icons.template, "templates"), nav("/settings", "Settings", icons.gear, "settings")),
       h("div", { class: "me" }, h("span", { class: "avatar", style: { background: "#14213d" } }, initialsOf(me.name || me.email)), h("div", { class: "me-text" }, h("b", null, me.name || me.email || "You"), h("small", null, me.role)))),
     h("main", { class: "main" }, ...content));
 }
@@ -474,6 +475,18 @@ async function detail(id: string) {
   const onFocus = () => void refresh().catch(() => {});
   window.addEventListener("focus", onFocus);
   cleanup = () => { clearInterval(poll); window.removeEventListener("focus", onFocus); };
+}
+
+// ---------- settings ----------
+// AppKeep runs Inkpact's MCP server and serves <appkeep-mcp>, which shows its address, the member's keys and setup steps.
+function settings() {
+  if (!document.querySelector('script[src="/_altstack/mcp.js"]')) document.head.appendChild(h("script", { src: "/_altstack/mcp.js" }));
+  const panel = document.createElement("appkeep-mcp");
+  panel.appendChild(h("a", { class: "btn", href: "/_altstack/mcp" }, "Set it up on AppKeep"));
+  set(root, frame("settings",
+    h("div", { class: "page-head" }, h("div", null, h("h1", null, "Settings"))),
+    h("section", { class: "card pad mcp" }, h("h2", null, "MCP"),
+      h("p", { class: "muted" }, "Inkpact has its own MCP server. Connect Claude Code, Cursor or Codex and ask which documents are waiting, and who still has to sign."), panel)));
 }
 
 // ---------- templates ----------

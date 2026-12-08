@@ -136,7 +136,7 @@ app.get("/", (c) => {
 });
 
 // Every other app page is the same single-page app.
-for (const path of ["/e/:id", "/e/:id/edit", "/templates", "/new"]) {
+for (const path of ["/e/:id", "/e/:id/edit", "/templates", "/settings", "/new"]) {
   app.get(path, (c) => {
     const me = who(c);
     if (!me) return c.redirect(`/_altstack/login?next=${encodeURIComponent(new URL(c.req.url).pathname)}`);

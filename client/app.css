@@ -344,6 +344,9 @@ body.landing { background: radial-gradient(1200px 500px at 50% -10%, #dff1ec, tr
 @media (max-width: 680px) {
   .topbar { padding: 0 16px; gap: 12px; }
   .me-text, .brand em { display: none; }
+  .topbar .brand span, .nav-link .ico { display: none; }
+  .nav { gap: 0; }
+  .nav-link { padding: 0 10px; }
   .main { padding: 22px 16px 60px; }
   .table th:nth-child(2), .table td:nth-child(2), .table th:nth-child(4), .table td:nth-child(4) { display: none; }
   .dropzone { flex-wrap: wrap; }
@@ -356,3 +359,8 @@ body.landing { background: radial-gradient(1200px 500px at 50% -10%, #dff1ec, tr
   .ed-actions .btn.ghost { display: none; }
 }
 .tpl h3 { text-transform: none; letter-spacing: -.01em; color: var(--ink); font-size: 16px; }
+
+/* settings */
+.mcp { max-width: 760px; }
+.mcp > p { margin: 4px 0 20px; }
+appkeep-mcp { --appkeep-accent: var(--brand); }
